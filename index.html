@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skribbl Wars 🎨 — Draw, Guess, Laugh!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/reset.css"/>
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/hero.css"/>
+  <link rel="stylesheet" href="css/ui.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+</head>
+<body>
+  <canvas id="cursor-canvas" aria-hidden="true"></canvas>
+  <div class="emoji-rain" id="emoji-rain" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="landing" id="page-landing">
+
+    <header class="topbar">
+      <div class="topbar__logo">
+        <span class="topbar__logo-emoji">🎨</span>
+        <span class="topbar__logo-text">SKRIBBL<span class="logo-accent">WARS</span></span>
+      </div>
+      <nav class="topbar__nav">
+        <span class="topbar__tag">v2.0</span>
+        <span class="topbar__tag topbar__tag--live">● LIVE</span>
+        <span class="topbar__tag topbar__tag--players" id="online-count">∞ online</span>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero__canvas-preview" aria-hidden="true">
+        <canvas id="preview-canvas" width="500" height="340"></canvas>
+        <div class="preview-label">LIVE PREVIEW</div>
+      </div>
+
+      <div class="hero__title-block">
+        <div class="hero__badge">
+          <span>✏ DRAW</span>
+          <span class="badge-sep">·</span>
+          <span>🤔 GUESS</span>
+          <span class="badge-sep">·</span>
+          <span>😂 LAUGH</span>
+        </div>
+        <h1 class="hero__title">
+          <span class="hero__title-line1">SKRIBBL</span>
+          <span class="hero__title-line2">WARS<span class="title-emoji"> 🎨</span></span>
+        </h1>
+        <div class="hero__word-cycle">
+          <span class="cycle-label">Someone is drawing</span>
+          <span class="cycle-word" id="cycle-word">🍕 Pizza</span>
+          <span class="cycle-label">right now!</span>
+        </div>
+        <p class="hero__subtitle">
+          The most chaotic multiplayer drawing game.<br/>
+          <strong>Draw badly. Guess wildly. Win gloriously.</strong>
+        </p>
+      </div>
+
+      <div class="hero__cta">
+        <div class="input-group">
+          <label class="input-label" for="player-name">YOUR NICKNAME</label>
+          <input type="text" id="player-name" class="input-field"
+            placeholder="e.g. Picasso69, BadDrawer..." maxlength="16" autocomplete="off"/>
+          <p class="input-hint" id="input-hint"></p>
+        </div>
+        <div class="cta-buttons">
+          <button class="btn btn--primary" id="btn-create" disabled>
+            <span class="btn__emoji">🎮</span>
+            <span class="btn__text">CREATE ROOM</span>
+            <span class="btn__shine"></span>
+          </button>
+          <button class="btn btn--secondary" id="btn-join" disabled>
+            <span class="btn__emoji">🚪</span>
+            <span class="btn__text">JOIN ROOM</span>
+          </button>
+        </div>
+        <button class="btn btn--public" id="btn-public" disabled>
+          <span class="btn__emoji">🌍</span>
+          <span class="btn__text">PLAY WITH STRANGERS WORLDWIDE</span>
+          <span class="btn__shine"></span>
+        </button>
+      </div>
+
+      <div class="hero__stats">
+        <div class="stat"><span class="stat__emoji">👥</span><span class="stat__value" data-target="8">0</span><span class="stat__label">Players</span></div>
+        <div class="stat"><span class="stat__emoji">📝</span><span class="stat__value" data-target="120">0</span><span class="stat__label">Words</span></div>
+        <div class="stat"><span class="stat__emoji">🎨</span><span class="stat__value" data-target="18">0</span><span class="stat__label">Colors</span></div>
+        <div class="stat"><span class="stat__emoji">😂</span><span class="stat__value" data-target="30">0</span><span class="stat__label">Stickers</span></div>
+        <div class="stat"><span class="stat__emoji">⏱</span><span class="stat__value" data-target="60">0</span><span class="stat__label">Sec/Turn</span></div>
+      </div>
+    </section>
+
+    <section class="howto">
+      <h2 class="howto__title">HOW TO PLAY</h2>
+      <div class="howto__steps">
+        <div class="step" style="--step-delay:0s;--step-color:var(--pink)">
+          <div class="step__emoji">🏠</div>
+          <div class="step__number">01</div>
+          <h3 class="step__title">CREATE OR JOIN</h3>
+          <p class="step__desc">Make a private room and share the code, or jump into a public game with strangers worldwide.</p>
+        </div>
+        <div class="step__arrow">→</div>
+        <div class="step" style="--step-delay:0.1s;--step-color:var(--yellow)">
+          <div class="step__emoji">🎨</div>
+          <div class="step__number">02</div>
+          <h3 class="step__title">DRAW THE WORD</h3>
+          <p class="step__desc">Pick a secret word and draw it in 60 seconds. Colors, brushes, fill tool — draw well… or don't. 😂</p>
+        </div>
+        <div class="step__arrow">→</div>
+        <div class="step" style="--step-delay:0.2s;--step-color:var(--green)">
+          <div class="step__emoji">💡</div>
+          <div class="step__number">03</div>
+          <h3 class="step__title">GUESS IT!</h3>
+          <p class="step__desc">Type guesses in chat. Faster = more points. Letters reveal as hints. Close guesses get a 🔥 warning!</p>
+        </div>
+        <div class="step__arrow">→</div>
+        <div class="step" style="--step-delay:0.3s;--step-color:var(--cyan)">
+          <div class="step__emoji">🏆</div>
+          <div class="step__number">04</div>
+          <h3 class="step__title">WIN!</h3>
+          <p class="step__desc">Most points after 3 rounds wins. React with stickers, trash talk in chat, and laugh at bad drawings!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <h2 class="features__title">WHY SKRIBBL WARS? 🤔</h2>
+      <div class="features__grid">
+        <div class="feature-card" style="--fc:var(--pink)">
+          <div class="feature-card__icon">😂</div>
+          <h3>CHAOTIC FUN</h3>
+          <p>Bad drawings, wild guesses, and pure chaos every round. Perfect for all ages.</p>
+          <span class="feature-badge">UNIQUE</span>
+        </div>
+        <div class="feature-card" style="--fc:var(--yellow)">
+          <div class="feature-card__icon">🎭</div>
+          <h3>30 STICKERS</h3>
+          <p>React to terrible drawings with dedicated stickers. No mercy for bad artists.</p>
+          <span class="feature-badge">FUN</span>
+        </div>
+        <div class="feature-card" style="--fc:var(--green)">
+          <div class="feature-card__icon">🌍</div>
+          <h3>GLOBAL PLAY</h3>
+          <p>Match with players worldwide instantly. Compete on the global leaderboard.</p>
+          <span class="feature-badge">ONLINE</span>
+        </div>
+        <div class="feature-card" style="--fc:var(--cyan)">
+          <div class="feature-card__icon">💡</div>
+          <h3>SMART HINTS</h3>
+          <p>Letters reveal over time. The longer you wait, the more help you get!</p>
+          <span class="feature-badge">SMART</span>
+        </div>
+        <div class="feature-card" style="--fc:var(--orange)">
+          <div class="feature-card__icon">📱</div>
+          <h3>ANY DEVICE</h3>
+          <p>Phone, tablet, PC — draw with finger or mouse. Zero downloads needed.</p>
+          <span class="feature-badge">CROSS-PLATFORM</span>
+        </div>
+        <div class="feature-card" style="--fc:var(--accent2)">
+          <div class="feature-card__icon">🗣️</div>
+          <h3>LIVE CHAT</h3>
+          <p>Trash talk, cheer, spam stickers — all while someone draws a potato. 🥔</p>
+          <span class="feature-badge">SOCIAL</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories">
+      <h2 class="categories__title">120+ WORDS ACROSS 6 CATEGORIES</h2>
+      <div class="categories__grid">
+        <div class="cat-pill" style="--cc:var(--green)">🐘 Animals</div>
+        <div class="cat-pill" style="--cc:var(--orange)">🍕 Food</div>
+        <div class="cat-pill" style="--cc:var(--cyan)">⚽ Sports</div>
+        <div class="cat-pill" style="--cc:var(--accent2)">💻 Tech</div>
+        <div class="cat-pill" style="--cc:var(--pink)">🎬 Movies</div>
+        <div class="cat-pill" style="--cc:var(--yellow)">🎲 Random</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer__text">Skribbl Wars 🎨 &copy; 2025 · Built for chaotic fun</p>
+      <p class="footer__tech">Powered by Firebase · Works on any device · No download needed</p>
+    </footer>
+
+  </main>
+
+  <!-- JOIN MODAL -->
+  <div class="modal-overlay" id="modal-join" aria-hidden="true">
+    <div class="modal">
+      <button class="modal__close" id="modal-close-join">✕</button>
+      <div class="modal__emoji">🚪</div>
+      <h2 class="modal__title">JOIN ROOM</h2>
+      <p class="modal__subtitle">Enter the 4-letter code from your friend</p>
+      <div class="code-inputs">
+        <input type="text" class="code-input" maxlength="1" data-index="0" autocomplete="off"/>
+        <input type="text" class="code-input" maxlength="1" data-index="1" autocomplete="off"/>
+        <input type="text" class="code-input" maxlength="1" data-index="2" autocomplete="off"/>
+        <input type="text" class="code-input" maxlength="1" data-index="3" autocomplete="off"/>
+      </div>
+      <button class="btn btn--primary btn--full" id="btn-join-confirm">
+        <span class="btn__emoji">🎮</span>
+        <span class="btn__text">ENTER GAME</span>
+        <span class="btn__shine"></span>
+      </button>
+      <p class="modal__error" id="join-error"></p>
+    </div>
+  </div>
+
+  <script src="js/firebase.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/cursor.js"></script>
+</body>
+</html>

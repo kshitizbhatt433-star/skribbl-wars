@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Skribbl Wars 🎨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/reset.css"/>
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <link rel="stylesheet" href="css/game.css"/>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- LOADING -->
+  <div id="game-loading" class="game-loading">
+    <div class="game-loading__inner">
+      <div class="loading-icon">🎨</div>
+      <p id="loading-text" class="loading-text">Loading...</p>
+      <div class="loading-bar"><div id="loading-bar" class="loading-bar__fill"></div></div>
+    </div>
+  </div>
+
+  <!-- WORD PICK -->
+  <div id="word-pick-overlay" class="overlay" style="display:none">
+    <div class="word-pick-box">
+      <p class="word-pick-title">✏ CHOOSE YOUR WORD</p>
+      <p class="word-pick-sub">Pick wisely — you have to draw it!</p>
+      <div id="word-pick-options" class="word-pick-options"></div>
+    </div>
+  </div>
+
+  <!-- ROUND ANNOUNCE -->
+  <div id="round-announce" class="overlay" style="display:none">
+    <div class="announce-box">
+      <p id="ra-round" class="announce-round">ROUND 1</p>
+      <p id="ra-drawer" class="announce-drawer">Harry is drawing!</p>
+    </div>
+  </div>
+
+  <!-- MAIN GAME -->
+  <div id="game-wrap" class="game-wrap" style="display:none">
+
+    <!-- HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <span class="hud-logo">🎨 SKRIBBL WARS</span>
+        <span class="hud-room">ROOM: <strong id="hud-room-code">----</strong></span>
+      </div>
+      <div class="hud-center">
+        <div id="word-hint" class="word-hint">_ _ _ _ _</div>
+        <div id="word-category" class="word-cat"></div>
+      </div>
+      <div class="hud-right">
+        <span class="round-badge">R<span id="hud-round">1</span>/<span id="hud-total-rounds">3</span></span>
+        <div class="timer-wrap">
+          <svg class="timer-svg" viewBox="0 0 40 40">
+            <circle class="t-bg" cx="20" cy="20" r="16"/>
+            <circle id="timer-ring" class="t-ring" cx="20" cy="20" r="16"/>
+          </svg>
+          <span id="timer-text" class="t-num">60</span>
+        </div>
+        <button id="btn-quit" class="quit-btn">✕</button>
+      </div>
+    </header>
+
+    <!-- GAME AREA -->
+    <div class="game-area">
+
+      <!-- SCOREBOARD -->
+      <aside class="scoreboard">
+        <div class="sb-label">PLAYERS</div>
+        <div id="score-list" class="score-list"></div>
+      </aside>
+
+      <!-- CANVAS -->
+      <main class="canvas-zone">
+        <div id="draw-status" class="draw-status">Waiting...</div>
+        <div class="canvas-wrap">
+          <canvas id="draw-canvas" width="680" height="460"></canvas>
+          <div id="canvas-overlay" class="canvas-overlay" style="display:none">
+            <div id="canvas-overlay-text" class="overlay-text">🤔 Waiting for drawer...</div>
+          </div>
+        </div>
+        <!-- Tools -->
+        <div id="tools-bar" class="tools-bar" style="display:none">
+          <div id="color-grid" class="color-grid"></div>
+          <div class="t-sep"></div>
+          <div class="size-btns">
+            <button class="size-btn" data-size="3">●</button>
+            <button class="size-btn" data-size="8">●</button>
+            <button class="size-btn active" data-size="14">●</button>
+            <button class="size-btn" data-size="24">●</button>
+          </div>
+          <div class="t-sep"></div>
+          <button id="tool-eraser" class="tool-btn">🧹</button>
+          <button id="tool-fill"   class="tool-btn">🪣</button>
+          <button id="tool-clear"  class="tool-btn">🗑️</button>
+        </div>
+      </main>
+
+      <!-- CHAT -->
+      <aside class="chat-panel">
+        <div class="chat-header">
+          <span>💬 CHAT</span>
+          <span id="correct-count" class="correct-count">0 ✓</span>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div id="sticker-bar" class="sticker-bar"></div>
+        <div class="chat-input-row">
+          <input id="guess-input" class="guess-input" type="text" placeholder="Guess..." maxlength="60" autocomplete="off"/>
+          <button id="send-btn" class="send-btn">▶</button>
+        </div>
+      </aside>
+
+    </div><!-- /game-area -->
+  </div><!-- /game-wrap -->
+
+  <!-- ROUND OVER -->
+  <div id="round-over" class="overlay" style="display:none">
+    <div class="round-over-box">
+      <p class="ro-tag">ROUND OVER!</p>
+      <p class="ro-word">The word was: <strong id="ro-word">???</strong></p>
+      <div id="ro-scores" class="ro-scores"></div>
+    </div>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="gameover-screen" class="overlay" style="display:none">
+    <div class="gameover-box">
+      <div class="go-trophy">🏆</div>
+      <h1 class="go-title">GAME OVER!</h1>
+      <p id="go-winner-text" class="go-winner"></p>
+      <div id="go-scores" class="go-scores"></div>
+      <div class="go-btns">
+        <button id="btn-play-again" class="go-btn go-btn--primary">🎮 PLAY AGAIN</button>
+        <button id="btn-home"       class="go-btn go-btn--secondary">🏠 HOME</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/firebase.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

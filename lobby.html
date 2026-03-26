@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lobby — Skribbl Wars 🎨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/reset.css"/>
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <link rel="stylesheet" href="css/lobby.css"/>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- LOADING -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-inner">
+      <div class="loading-emoji">🎨</div>
+      <p id="loading-text" class="loading-text">Connecting...</p>
+      <div class="loading-bar"><div id="loading-bar" class="loading-bar__fill"></div></div>
+    </div>
+  </div>
+
+  <!-- LOBBY -->
+  <main id="lobby-main" class="lobby-main" style="display:none">
+
+    <!-- Header -->
+    <header class="lobby-header">
+      <a href="index.html" class="back-link">← Back</a>
+      <div class="lobby-brand">
+        <span class="lobby-brand__emoji">🎨</span>
+        <span class="lobby-brand__name">SKRIBBL<span class="brand-accent">WARS</span></span>
+        <span id="lobby-mode-badge" class="mode-badge">PRIVATE ROOM</span>
+      </div>
+      <div id="room-code-display" class="room-code-box" title="Click to copy">
+        <span class="room-code-label">ROOM</span>
+        <span id="code-value" class="room-code-value">----</span>
+        <span class="room-code-copy">⎘</span>
+      </div>
+    </header>
+
+    <!-- Body -->
+    <div class="lobby-body">
+
+      <!-- LEFT: players + actions -->
+      <section class="players-section">
+
+        <div class="section-header">
+          <h2 class="section-title">👥 PLAYERS</h2>
+          <span class="player-count-badge"><span id="player-count">0</span>/8</span>
+        </div>
+
+        <div id="players-list" class="players-list"></div>
+
+        <!-- Actions -->
+        <div class="lobby-actions">
+          <div id="waiting-status" class="waiting-status">
+            <span class="waiting-dot"></span>
+            <span id="waiting-text">Waiting for players...</span>
+          </div>
+          <button id="btn-ready"  class="action-btn action-btn--ready"  style="display:none">✋ READY UP</button>
+          <button id="btn-start"  class="action-btn action-btn--start"  style="display:none">⚔ START GAME</button>
+          <div id="ready-progress" class="ready-progress" style="display:none">
+            <div class="ready-progress__track">
+              <div id="ready-bar" class="ready-progress__fill"></div>
+            </div>
+            <span id="ready-text" class="ready-progress__text">0/0 ready</span>
+          </div>
+        </div>
+
+        <!-- Invite -->
+        <div class="invite-box">
+          <p class="invite-label">🔗 INVITE FRIENDS</p>
+          <div class="invite-row">
+            <input id="invite-link" class="invite-input" type="text" readonly/>
+            <button id="btn-copy-link" class="invite-copy-btn">COPY</button>
+          </div>
+          <p class="invite-hint">Share this link or the room code above</p>
+        </div>
+
+      </section>
+
+      <!-- RIGHT: chat -->
+      <section class="chat-section">
+        <div class="section-header">
+          <h2 class="section-title">💬 LOBBY CHAT</h2>
+          <span class="live-dot">● LIVE</span>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+          <div class="chat-welcome">
+            <div class="chat-welcome__emoji">👋</div>
+            <p>Welcome! Chat with your opponents before the battle begins.</p>
+            <p class="chat-welcome__sub">First to guess correctly wins the round!</p>
+          </div>
+        </div>
+        <div id="chat-reactions" class="chat-reactions"></div>
+        <div class="chat-input-row">
+          <input id="chat-input" class="chat-input" type="text"
+            placeholder="Say something funny..." maxlength="120" autocomplete="off"/>
+          <button id="chat-send" class="chat-send-btn">▶</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- LEADERBOARD -->
+  <div id="lb-panel" class="lb-panel" aria-hidden="true">
+    <div class="lb-panel__header">
+      <h2 class="lb-title">🏆 GLOBAL LEADERBOARD</h2>
+      <button id="lb-close" class="lb-close">✕</button>
+    </div>
+    <div id="lb-content" class="lb-content"><p class="lb-loading">Loading rankings...</p></div>
+  </div>
+  <div id="lb-backdrop" class="lb-backdrop"></div>
+  <button id="lb-toggle" class="lb-toggle-btn" title="Leaderboard">🏆</button>
+
+  <script src="js/firebase.js"></script>
+  <script src="js/lobby.js"></script>
+  <script src="js/background.js"></script>
+</body>
+</html>

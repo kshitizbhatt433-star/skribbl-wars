@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomCode": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "matchmaking": {
+      ".read": true,
+      ".write": true
+    },
+    "leaderboard": {
+      ".read": true,
+      ".write": true,
+      ".indexOn": ["stats/wins", "stats/gamesPlayed"]
+    },
+    "presence": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}
